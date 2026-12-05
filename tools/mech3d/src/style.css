@@ -1,0 +1,47 @@
+:root {
+  --bg: #0b1220; --panel: rgba(16, 24, 40, 0.82); --line: rgba(255, 255, 255, 0.09);
+  --fg: #e8eefc; --muted: #93a1bd; --accent: #ff7a1a; --blue: #3f7bff;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: 14px/1.45 Inter, system-ui, Segoe UI, sans-serif; }
+body { display: grid; grid-template-columns: 250px 1fr; overflow: hidden; }
+#nav { padding: 20px 14px; border-right: 1px solid var(--line); background: #0d1526; overflow-y: auto; }
+#nav h1 { margin: 0; font-size: 20px; letter-spacing: .3px; }
+#nav h1::first-letter { color: var(--accent); }
+.sub { margin: 2px 0 18px; color: var(--muted); font-size: 12px; }
+.chapter { margin: 16px 0 6px; font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+.lesson { display: block; width: 100%; text-align: left; padding: 9px 10px; margin: 2px 0; border: 0; border-radius: 8px; background: transparent; color: var(--fg); font: inherit; cursor: pointer; }
+.lesson:hover { background: rgba(255, 255, 255, .05); }
+.lesson.on { background: rgba(63, 123, 255, .22); box-shadow: inset 2px 0 var(--blue); }
+main { position: relative; min-width: 0; background: radial-gradient(900px 600px at 55% 38%, #1c2c4d 0%, #0b1220 70%); }
+#stage { position: absolute; inset: 0; }
+#hud-top { position: absolute; left: 22px; top: 18px; max-width: 460px; pointer-events: none; }
+#lesson-title { font-size: 22px; font-weight: 650; }
+#lesson-intro { color: var(--muted); margin-top: 4px; }
+.tag { padding: 2px 7px; border-radius: 6px; font-size: 11px; background: rgba(8, 14, 26, .78); border: 1px solid var(--line); color: #dce6ff; white-space: nowrap; transform: translateY(-4px); }
+#panel { position: absolute; right: 18px; top: 18px; width: 270px; padding: 14px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(10px); }
+#panel .row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+#panel label { color: var(--muted); font-size: 12px; display: flex; justify-content: space-between; width: 100%; }
+#panel output { color: var(--fg); }
+#panel .field { margin-bottom: 10px; }
+#panel .field input { width: 100%; }
+input[type=range] { accent-color: var(--accent); flex: 1; min-width: 0; }
+#play { width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--accent); color: #fff; font-size: 14px; cursor: pointer; flex: none; }
+#toggles, #extra-toggles { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.sw { width: auto !important; justify-content: flex-start !important; gap: 6px; cursor: pointer; }
+#caption { position: absolute; left: 22px; bottom: 36px; max-width: 520px; padding: 14px 16px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(10px); }
+#cap-tags { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+#cap-tags span { padding: 2px 9px; border-radius: 999px; font-size: 11px; background: rgba(255, 255, 255, .06); color: var(--muted); }
+#cap-tags span.on { background: var(--accent); color: #1a0d00; font-weight: 600; }
+#caption h2 { margin: 0 0 4px; font-size: 16px; }
+#caption p { margin: 0; color: #c3cfe8; }
+#inspector { position: absolute; right: 18px; bottom: 36px; width: 270px; padding: 14px; border-radius: 12px; background: var(--panel); border: 1px solid var(--blue); backdrop-filter: blur(10px); }
+#inspector h3 { margin: 0 0 4px; font-size: 14px; color: #9dbcff; }
+#inspector p { margin: 0; color: #c3cfe8; }
+#hint { position: absolute; left: 22px; bottom: 10px; font-size: 11px; color: var(--muted); }
+@media (max-width: 900px) { body { grid-template-columns: 1fr; } #nav { display: none; } #panel { width: 220px; } #caption { max-width: calc(100% - 44px); } }
+
+/* Video export: bare 3D view, UI is burned in by the video pipeline instead. */
+body.record { grid-template-columns: 1fr; }
+body.record #nav, body.record #panel, body.record #hint, body.record #inspector, body.record #hud-top, body.record #caption { display: none; }
+body.record main { background: radial-gradient(700px 900px at 50% 30%, #1c2c4d 0%, #0b1220 75%); }

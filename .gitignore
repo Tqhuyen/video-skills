@@ -1,0 +1,6 @@
+node_modules
+dist
+frames
+out
+__pycache__
+*.log

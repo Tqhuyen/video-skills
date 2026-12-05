@@ -1,0 +1,48 @@
+---
+name: explainer-3d-mechanical
+description: Make a vertical "how does X work" video with a 3D animated mechanism, narration and word-highlighted captions (the Hiểu Online / Spark to Wheels style). Use when the user wants to explain an engine, gearbox, steering, brake, train overhead line, air conditioner or any mechanical or physical system as a short 3D explainer, or add a new lesson to the mech3d viewer.
+---
+
+# 3D mechanical explainer
+
+Output: a 9:16 mp4, 30 to 150 s, one animated 3D object, one narrator, captions that highlight one keyword.
+The animation follows the narration: what you hear is what moves.
+
+## What the reference videos do
+
+Observed in two public reels (a train overhead-wire video of 104 s and an air-conditioner video of 145 s, both 720x1280, 30 fps, 3D-rendered, narrated in Vietnamese, captions at 3 to 5 words with the key phrase highlighted red):
+
+1. **Start with a naive version** of the machine in one sentence ("hang a copper pipe on the bedroom wall, you have a mini air conditioner").
+2. **Show the failure** with a "But" (the room barely cools, the wire sags, the pantograph bounces and sparks).
+3. **Add one fix** with "So" (add fins, add a second wire).
+4. **Repeat** until the real machine exists. Each fix creates the next problem.
+5. **Close on the surprise** that explains the strange detail (the zig-zag wire spreads wear across the carbon strip).
+6. Numbers appear as on-screen callouts when they matter (25,000 V, 20 cm, 1 km sections, 300 km/h).
+
+The chain is: naive -> BUT failure -> SO fix -> BUT new failure -> SO fix ... -> final design. Write the script in that shape before touching 3D.
+
+## Steps
+
+1. **Write the script** as `lines`, one sentence each, 8 to 15 words. Mark the keyword with `*asterisks*`. One idea per line. See `examples/four-stroke.json`.
+2. **Pick or build the 3D lesson.** Existing lessons live in `tools/mech3d/src/devices/`: `four-stroke`, `gear-train`, `rack-pinion`. To add one, copy a device file and follow `tools/mech3d/README.md`. Rules that kept the models readable:
+   - Generate geometry in code (extrude, lathe, tube, cylinder). No model files.
+   - Steel for parts, orange for the driving part, blue for the driven part, translucent glass for housings.
+   - A cutaway plane removes the front half. Use `cut(mesh, stage)`.
+   - Colour carries meaning (gas colour per stroke). Keep labels to one or two words.
+3. **Map lines to simulation time.** Each line gets `"sim": [from, to]` in lesson seconds. A line about the compression stroke covers exactly that stroke. Use `[t, t]` to hold a pose.
+4. **Frame for portrait.** Set `"cam": "x,y,z,tx,ty,tz"`. Portrait has far less width than landscape, so move the camera back until the widest part fits with margin, and keep the object in the upper two thirds so captions have room.
+5. **Render.**
+   ```bash
+   cd tools/mech3d && npm install     # once
+   cd ../../skills/explainer-3d-mechanical
+   python scripts/make_video.py examples/four-stroke.json out/engine.mp4
+   ```
+   It creates narration (Windows SAPI, or edge-tts with `"tts": "edge"`), builds the timeline, renders PNG frames deterministically through headless Chrome, burns captions from `tools/captions`, and muxes with ffmpeg.
+6. **Check** by extracting 4 to 6 frames (`ffmpeg -ss 5 -i out.mp4 -frames:v 1 f.png`) and look at them: object fully in frame, captions not covering it, the right stroke on screen when the line is spoken.
+
+## Choices and limits
+
+- The default narrator is a built-in system voice. It is clear but flat. For publishing, record a human voice and drop it in as `voice.wav`, or use a neural TTS.
+- Language: write the script in the audience language. The captions tool upper-cases text; for languages where that is wrong, remove `.upper()` in `tools/captions/captions.py`.
+- Software rendering in headless Chrome runs at roughly 5 to 10 frames per second. A 60 s video takes a few minutes.
+- Do not copy another creator's script or footage. Reuse the structure, replace the machine, the wording and the visuals.
