@@ -1,0 +1,74 @@
+{
+  "title": "ĐIỀU HÒA HOẠT ĐỘNG THẾ NÀO",
+  "lesson": "air-conditioner",
+  "labels": 0,
+  "voice": "vi-VN-HoaiMyNeural",
+  "gap": 0.3,
+  "lines": [
+    {
+      "text": "Gắn một cái hộp lên tường phòng ngủ, cho một *ống lạnh* chạy qua. Đó là chiếc điều hòa đơn giản nhất.",
+      "sim": [
+        0,
+        2.5
+      ]
+    },
+    {
+      "text": "Nhưng chỉ phần không khí chạm vào ống mới được làm mát. Căn phòng vẫn *nóng*.",
+      "sim": [
+        2.5,
+        6
+      ]
+    },
+    {
+      "text": "Vậy nên ống được uốn qua uốn lại, rồi ép lên đó hàng trăm *lá nhôm* mỏng. Không khí giờ chạm được vào nhiều kim loại lạnh hơn hẳn.",
+      "sim": [
+        6,
+        12
+      ]
+    },
+    {
+      "text": "Không khí vẫn trôi qua quá chậm. Vậy nên một chiếc *quạt* dài hút không khí trong phòng qua các lá nhôm, rồi thổi ra luồng gió mát.",
+      "sim": [
+        12,
+        18
+      ]
+    },
+    {
+      "text": "Nhưng nhiệt phải đi đâu *đó*. Trong ống có một chất lỏng gọi là môi chất lạnh. Nó sôi lên và hút nhiệt.",
+      "sim": [
+        18,
+        20
+      ]
+    },
+    {
+      "text": "Ở ngoài trời, *máy nén* ép khí đó đến khi nóng lên, rồi một giàn ống thứ hai xả nhiệt ra không khí bên ngoài.",
+      "sim": [
+        20,
+        22.5
+      ]
+    },
+    {
+      "text": "Sau đó một van hẹp làm áp suất tụt xuống. Môi chất *lạnh* trở lại, và vòng tuần hoàn lặp lại.",
+      "sim": [
+        22.5,
+        24
+      ]
+    },
+    {
+      "text": "Còn một điều nữa. Lá nhôm lạnh làm *hơi nước* trong không khí đọng lại, giống như cốc nước đá bị ướt bên ngoài.",
+      "sim": [
+        24,
+        26.5
+      ]
+    },
+    {
+      "text": "Vậy nên có một cái máng hứng nước, và một ống dẫn nước ra ngoài. Đó là những *giọt nước* nhỏ xuống dưới mỗi chiếc điều hòa.",
+      "sim": [
+        26.5,
+        29.9
+      ]
+    }
+  ],
+  "tts": "edge",
+  "caption_words": 4
+}

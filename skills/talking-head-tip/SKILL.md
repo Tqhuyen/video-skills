@@ -21,14 +21,15 @@ Reference structure, from a public 55 s walk-and-talk reel (720x1280, 30 fps, fr
 1. **Script**: 120 to 150 spoken words for 55 s. One sentence per take. No take over 8 s. Put the number or the surprising word at the end of a sentence.
 2. **Shoot**: phone vertical, front camera, arm's length, eye level or slightly below. Daylight only, facing the brightest part of the sky. Record each sentence separately. Change location between takes or do not, but keep the same framing so cuts feel intentional. Leave 0.3 s of silence at both ends of each take.
 3. **Edit**: butt-cut the takes with no transitions. Trim every breath gap. No B-roll is needed. Add a short click or pop sound on the first caption words only, not on every word.
-4. **Captions**: generate them from the final audio so timing is measured, not guessed:
+4. **Captions**: generate them from the final audio so timing is measured, not guessed. Give the tool your script so the words on screen are exactly yours:
    ```bash
    uv run --no-project --python 3.12 --with faster-whisper \
-       python ../../tools/captions/captions.py audio final.wav captions.ass
+       python ../../tools/captions/captions.py audio final.wav captions.ass --script script.txt --lang en
    ffmpeg -i final.mp4 -vf subtitles=captions.ass -c:a copy out.mp4
    ```
-   Style: 2 words at a time, bold rounded sans, white with a thick black outline, centred below the face, hard on and off. The accent colour is for one keyword per sentence at most. To mark keywords, pass them to `from_audio(..., keywords=[...])`.
-5. **Check the recognised text** against your script; speech recognition mishears product names (a real run turned "webhook" into "whip hook").
+   Use `--lang vi` (or another language code) for other languages, and `--words 3` for Vietnamese. Mark one keyword per sentence in `script.txt` with `*asterisks*`.
+   Style: 2 words at a time, bold sans, white with a thick black outline, centred below the face, hard on and off.
+5. **Without a script**, the tool shows what speech recognition heard. Read it before publishing: a real run turned "webhook" into "whip hook".
 
 ## Verify the facts
 
@@ -36,4 +37,4 @@ Short tips spread wrong advice easily. Before publishing, check every technical 
 
 ## Demo
 
-`demos/talking-head-captions.mp4` shows the caption style on a placeholder background with a synthetic voice. It demonstrates the caption pipeline only; it is not a filmed talking head.
+`demos/talking-head-captions.mp4` (English) and `demos/talking-head-captions-vi.mp4` (Vietnamese) show the caption style on a placeholder background with a synthetic voice. `scripts/demo_captions.py` builds both. It demonstrates the caption pipeline only; it is not a filmed talking head.

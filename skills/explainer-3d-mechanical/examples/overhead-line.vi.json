@@ -1,0 +1,88 @@
+{
+  "title": "VÌ SAO DÂY ĐIỆN TÀU CHẠY DÍCH DẮC",
+  "lesson": "overhead-line",
+  "labels": 0,
+  "voice": "vi-VN-NamMinhNeural",
+  "gap": 0.3,
+  "lines": [
+    {
+      "text": "Tàu điện lấy điện từ một sợi dây chạy phía trên đường ray. Nhưng dây mắc giữa hai cột bao giờ cũng *võng* ở giữa.",
+      "sim": [
+        0,
+        2.5
+      ]
+    },
+    {
+      "text": "Tàu chạy nhanh, cần lấy điện trên nóc bị nảy ở những chỗ võng. Nó rời khỏi dây và đánh ra *tia lửa* làm cháy dây.",
+      "sim": [
+        2.5,
+        6
+      ]
+    },
+    {
+      "text": "Giải pháp là mắc thêm một dây thứ hai ở trên cao, rồi dùng những dây treo ngắn giữ cho dây bên dưới *nằm ngang*.",
+      "sim": [
+        6,
+        9.5
+      ]
+    },
+    {
+      "text": "Dây trên cứ võng tùy ý. Dây dưới vẫn *thẳng*.",
+      "sim": [
+        9.5,
+        12
+      ]
+    },
+    {
+      "text": "Nhưng dây có điện áp hai mươi lăm nghìn vôn, mà cột thì bằng *thép*. Điện sẽ rò qua cột xuống đất.",
+      "sim": [
+        12,
+        14.2
+      ]
+    },
+    {
+      "text": "Nên dây được treo qua các *sứ cách điện*, không cho điện đi vào cột.",
+      "sim": [
+        14.2,
+        18
+      ]
+    },
+    {
+      "text": "Rồi còn thời tiết. Trời nóng thì dây đồng dài ra, trời lạnh thì ngắn lại, nên dây lúc *chùng*, lúc căng quá mức.",
+      "sim": [
+        18,
+        20.5
+      ]
+    },
+    {
+      "text": "Nên ở cuối mỗi đoạn dây có một chồng *tạ* treo qua ròng rọc. Tạ lên xuống theo mùa, còn lực kéo dây thì giữ nguyên.",
+      "sim": [
+        20.5,
+        24
+      ]
+    },
+    {
+      "text": "Còn một vấn đề nữa. Dây chạy thẳng sẽ chỉ cọ vào *một chỗ* trên cần lấy điện và cứa thành rãnh.",
+      "sim": [
+        24,
+        25.6
+      ]
+    },
+    {
+      "text": "Cách xử lý: các cột lần lượt kéo dây lệch về hai phía, cột này sang trái, cột sau sang phải. Dây sẽ quét qua lại trên thanh than, nên thanh mòn *đều*.",
+      "sim": [
+        25.6,
+        28.5
+      ]
+    },
+    {
+      "text": "Vì thế mà dây điện đường sắt không chạy thẳng, mà chạy *dích dắc*.",
+      "sim": [
+        28.5,
+        29.9
+      ]
+    }
+  ],
+  "tts": "edge",
+  "caption_words": 4
+}

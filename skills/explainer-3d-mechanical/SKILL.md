@@ -48,12 +48,16 @@ Beat-by-beat: `skills/reverse-video/examples/air-conditioner-reel.md`.
    python scripts/make_video.py examples/overhead-line.json out/overhead.mp4
    python scripts/make_video.py examples/air-conditioner.json out/aircon.mp4
    ```
-   It creates narration (Windows SAPI, or edge-tts with `"tts": "edge"`), builds the timeline, renders PNG frames deterministically through headless Chrome, burns captions from `tools/captions`, and muxes with ffmpeg.
+   Vietnamese and other languages use neural voices from `edge-tts` (needs internet). Set `"tts": "edge"`, a voice such as `"vi-VN-HoaiMyNeural"` or `"vi-VN-NamMinhNeural"`, and `"caption_words": 4`, then:
+   ```bash
+   uv run --no-project --python 3.12 --with edge-tts python scripts/make_video.py examples/overhead-line.vi.json out/overhead-vi.mp4
+   ```
+   The script creates narration (`tools/tts.py`), builds the timeline, renders PNG frames deterministically through headless Chrome, burns captions from `tools/captions`, and muxes with ffmpeg.
 6. **Check** by extracting 4 to 6 frames (`ffmpeg -ss 5 -i out.mp4 -frames:v 1 f.png`) and look at them: object fully in frame, captions not covering it, the right stroke on screen when the line is spoken.
 
 ## Choices and limits
 
-- The default narrator is a built-in system voice. It is clear but flat. For publishing, record a human voice and drop it in as `voice.wav`, or use a neural TTS.
-- Language: write the script in the audience language. The captions tool upper-cases text; for languages where that is wrong, remove `.upper()` in `tools/captions/captions.py`.
+- The English examples use a built-in Windows voice, which is clear but flat. The `edge-tts` voices sound more natural. Write numbers as words ("hai mươi lăm nghìn vôn") so the voice reads them the way you intend.
+- Language: write the script in the audience language; do not machine-translate another creator's script. A highlighted phrase (`*xu páp nạp*`) is never split across two captions. The captions tool upper-cases text; for languages where that is wrong, remove `.upper()` in `tools/captions/captions.py`.
 - Rendering runs at roughly 6 frames per second with a GPU, so a 70 s video takes about 6 minutes. Without a GPU set `SOFTWARE_GL=1`; it is several times slower.
 - Do not copy another creator's script or footage. Reuse the structure, replace the machine, the wording and the visuals.

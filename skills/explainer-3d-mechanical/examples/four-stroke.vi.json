@@ -1,0 +1,54 @@
+{
+  "title": "ĐỘNG CƠ BỐN KỲ HOẠT ĐỘNG THẾ NÀO",
+  "lesson": "four-stroke",
+  "cam": "2.5,2.6,13.2,0,0.9,0",
+  "voice": "vi-VN-HoaiMyNeural",
+  "gap": 0.3,
+  "tts": "edge",
+  "caption_words": 4,
+  "labels": 0,
+  "lines": [
+    {
+      "text": "Động cơ ô tô biến những vụ nổ nhỏ thành *chuyển động*. Đây là một xi lanh.",
+      "sim": [
+        0,
+        0
+      ]
+    },
+    {
+      "text": "Đầu tiên, pít tông đi xuống và *xu páp nạp* mở ra. Không khí và nhiên liệu tràn vào.",
+      "sim": [
+        0,
+        1.9635
+      ]
+    },
+    {
+      "text": "Tiếp theo, pít tông đi lên trong khi cả hai xu páp đóng kín, *nén chặt* hỗn hợp.",
+      "sim": [
+        1.9635,
+        3.927
+      ]
+    },
+    {
+      "text": "Lúc này *bu gi* đánh lửa. Khí cháy giãn nở và đẩy pít tông đi xuống. Đây là kỳ duy nhất sinh công.",
+      "sim": [
+        3.927,
+        5.8905
+      ]
+    },
+    {
+      "text": "Cuối cùng, *xu páp xả* mở ra, và pít tông đẩy khí thải ra ngoài.",
+      "sim": [
+        5.8905,
+        7.854
+      ]
+    },
+    {
+      "text": "Bốn kỳ, hai vòng quay của trục khuỷu, và chỉ *một* lần sinh công.",
+      "sim": [
+        0,
+        7.854
+      ]
+    }
+  ]
+}

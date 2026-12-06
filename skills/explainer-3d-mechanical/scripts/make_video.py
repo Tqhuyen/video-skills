@@ -4,19 +4,23 @@
   python make_video.py examples/four-stroke.json out/four-stroke.mp4
 
 Needs: node + `npm i` in tools/mech3d, ffmpeg (with libass), Chrome or Edge, and a TTS voice.
-Voice: Windows SAPI by default (set "voice"); on macOS/Linux set "tts": "edge" and `pip install edge-tts`,
-with "voice" like "en-US-AriaNeural".
+Voice: Windows SAPI by default (set "voice"). For neural voices and other languages set "tts": "edge" and a
+voice such as "vi-VN-HoaiMyNeural", then run with:
+  uv run --no-project --python 3.12 --with edge-tts python make_video.py examples/overhead-line.vi.json out.mp4
+"caption_words" sets how many words each caption shows (default 3; 4 suits Vietnamese).
 Each line carries the simulation seconds it should show ("sim": [from, to]); the video clock follows the
 narration, so what you hear is what moves on screen.
 """
-import json, subprocess, sys, tempfile, os, re
+import json, subprocess, sys, tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 MECH = REPO / "tools" / "mech3d"
 sys.path.insert(0, str(REPO / "tools" / "captions"))
+sys.path.insert(0, str(REPO / "tools"))
 import captions
+from tts import speak
 
 LEAD, TAIL, FPS = 0.5, 1.0, 30
 
@@ -25,18 +29,6 @@ def run(cmd, **kw):
 
 def dur(p):
     return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)], text=True))
-
-def tts(text, voice, engine, out):
-    plain = re.sub(r"\*", "", text)
-    if engine == "edge":
-        run([sys.executable, "-m", "edge_tts", "--voice", voice, "--text", plain, "--write-media", str(out) + ".mp3"])
-        run(["ffmpeg", "-y", "-v", "error", "-i", str(out) + ".mp3", str(out)])
-        return
-    txt = Path(str(out) + ".txt"); txt.write_text(plain, encoding="utf-8")
-    ps = ("Add-Type -AssemblyName System.Speech; $s = New-Object System.Speech.Synthesis.SpeechSynthesizer;"
-          f"$s.SelectVoice('{voice}'); $s.Rate = 0; $s.SetOutputToWaveFile('{out}');"
-          f"$s.Speak([IO.File]::ReadAllText('{txt}')); $s.Dispose()")
-    run(["powershell", "-NoProfile", "-Command", ps])
 
 def main(script_path, out_mp4):
     sc = json.load(open(script_path, encoding="utf-8"))
@@ -51,7 +43,7 @@ def main(script_path, out_mp4):
     lines = []
     for i, ln in enumerate(sc["lines"]):
         raw, padded = work / f"raw{i}.wav", work / f"line{i}.wav"
-        tts(ln["text"], sc["voice"], sc.get("tts", "sapi"), raw)
+        speak(ln["text"], sc["voice"], raw, sc.get("tts", "sapi"))
         d = dur(raw)
         run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-ar", "22050", "-ac", "1", "-af", f"apad=pad_dur={gap}", "-t", str(d + gap), str(padded)])
         lines.append({**ln, "start": t, "dur": d})
@@ -67,7 +59,7 @@ def main(script_path, out_mp4):
     for ln in lines:
         keys += [[ln["start"], ln["sim"][0]], [ln["start"] + ln["dur"] + gap, ln["sim"][1]]]
     keys.append([total, keys[-1][1]])
-    timeline = {"title": sc.get("title"), "duration": total, "keys": keys, "lines": lines}
+    timeline = {"title": sc.get("title"), "duration": total, "keys": keys, "lines": lines, "caption_words": sc.get("caption_words", 3)}
     (work / "timeline.json").write_text(json.dumps(timeline, indent=1), encoding="utf-8")
 
     # 3. frames, captions, mux
