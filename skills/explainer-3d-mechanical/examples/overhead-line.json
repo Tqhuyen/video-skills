@@ -1,0 +1,20 @@
+{
+  "title": "WHY TRAIN WIRES ZIG-ZAG",
+  "lesson": "overhead-line",
+  "labels": 0,
+  "voice": "Microsoft David Desktop",
+  "gap": 0.3,
+  "lines": [
+    { "text": "An electric train takes its power from a wire above the track. But a wire hung between masts *sags* in the middle.", "sim": [0, 2.5] },
+    { "text": "At speed, the collector on the roof bounces off the dips. It loses contact and throws *sparks* that burn the wire.", "sim": [2.5, 6] },
+    { "text": "So engineers hang a second wire above it, and use short hangers to hold the lower wire *level*.", "sim": [6, 9.5] },
+    { "text": "The top wire is free to sag. The bottom wire stays *straight*.", "sim": [9.5, 12] },
+    { "text": "But the wire carries twenty five thousand volts, and the masts are *steel*. The current would leak straight into the ground.", "sim": [12, 14.2] },
+    { "text": "So the wire hangs from *insulators*, which block the current.", "sim": [14.2, 18] },
+    { "text": "Then comes the weather. Copper grows in *summer* and shrinks in winter, so the wire goes slack or pulls too tight.", "sim": [18, 20.5] },
+    { "text": "So each section ends in a stack of *weights* on a pulley. They rise and fall, and the pull stays the same.", "sim": [20.5, 24] },
+    { "text": "One problem is left. A straight wire would rub the *same spot* on the collector and saw a groove through it.", "sim": [24, 25.6] },
+    { "text": "So one mast pulls the wire a little left, and the next a little right. The wire sweeps across the strip and it wears *evenly*.", "sim": [25.6, 28.5] },
+    { "text": "That is why railway wires run in a *zig-zag*.", "sim": [28.5, 29.9] }
+  ]
+}

@@ -1,6 +1,7 @@
 // Render a lesson to PNG frames, one per video frame, with a deterministic clock.
 // usage: node scripts/render-frames.mjs --timeline timeline.json --out frames [--fps 30] [--w 720] [--h 1280]
-//        [--lesson four-stroke] [--cam x,y,z,tx,ty,tz] [--labels 0]
+//        [--lesson four-stroke] [--cam x,y,z,tx,ty,tz] [--labels 0] [--from frame] [--to frame]
+// --from / --to re-render part of an existing frame folder (after changing one stage) and keep the rest.
 // timeline.json: { "duration": s, "keys": [[videoSeconds, simSeconds], ...] }  (piecewise linear sim clock)
 import { createServer } from 'vite';
 import puppeteer from 'puppeteer-core';
@@ -30,7 +31,8 @@ const sim = v => {
   return k.at(-1)[1];
 };
 
-rmSync(out, { recursive: true, force: true });
+const first = +arg('from', 0);
+if (!first && !arg('to')) rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 const server = await createServer({ root, server: { port: 0, host: '127.0.0.1' }, logLevel: 'error' });
 await server.listen();
@@ -48,13 +50,13 @@ try {
   if (arg('labels')) qs.set('labels', arg('labels'));
   await page.goto(base + '?' + qs, { waitUntil: 'load' });
   await page.waitForFunction('window.__mech && document.querySelector("#stage canvas")');
-  const n = Math.round(tl.duration * fps);
-  for (let f = 0; f < n; f++) {
+  const n = Math.round(tl.duration * fps), last = Math.min(n, +arg('to', n));
+  for (let f = first; f < last; f++) {
     await page.evaluate(t => window.__mech.seek(t), sim(f / fps));
     await page.screenshot({ path: path.join(out, `f${String(f).padStart(5, '0')}.png`) });
-    if (f % 60 === 0) process.stdout.write(`frame ${f}/${n}\n`);
+    if (f % 60 === 0) process.stdout.write(`frame ${f}/${last}\n`);
   }
-  console.log(`done: ${n} frames in ${out}`);
+  console.log(`done: frames ${first}-${last - 1} of ${n} in ${out}`);
 } finally {
   await browser.close();
   await server.close();

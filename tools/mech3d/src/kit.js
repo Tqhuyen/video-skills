@@ -103,3 +103,51 @@ export const smooth = (a, b, x) => {
   const t = THREE.MathUtils.clamp((x - a) / (b - a), 0, 1);
   return t * t * (3 - 2 * t);
 };
+
+/**
+ * A wire drawn as n straight segments in one InstancedMesh, cheap enough to reshape every frame.
+ * Call set(i, a, b) for each segment, then commit().
+ */
+export function wire(n, radius, material) {
+  const m = new THREE.InstancedMesh(new THREE.CylinderGeometry(radius, radius, 1, 8), material, n);
+  m.frustumCulled = false;
+  const d = new THREE.Vector3(), mid = new THREE.Vector3(), q = new THREE.Quaternion(), s = new THREE.Vector3();
+  const M = new THREE.Matrix4(), up = new THREE.Vector3(0, 1, 0);
+  m.set = (i, a, b) => {
+    d.subVectors(b, a);
+    const len = d.length();
+    mid.copy(a).addScaledVector(d, 0.5);
+    q.setFromUnitVectors(up, d.multiplyScalar(1 / len));
+    M.compose(mid, q, s.set(1, len, 1));
+    m.setMatrixAt(i, M);
+  };
+  m.commit = () => {
+    m.instanceMatrix.needsUpdate = true;
+    m.boundingSphere = null; // picking recomputes it
+  };
+  return m;
+}
+
+/** Mark a mesh as an inspectable part without cloning its material (for parts that share one animated material). */
+export function tag(mesh, name, desc) {
+  mesh.userData.part = { name, desc };
+  return mesh;
+}
+
+/** Blend two [x,y,z,tx,ty,tz] camera poses. */
+export const mixCam = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
+
+let dot;
+/** Soft round sprite for THREE.Points, so particles are discs instead of squares. */
+export function dotTexture() {
+  if (dot) return dot;
+  const c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const ctx = c.getContext('2d'), grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+  grad.addColorStop(0, 'rgba(255,255,255,1)');
+  grad.addColorStop(0.6, 'rgba(255,255,255,1)');
+  grad.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 64, 64);
+  return (dot = new THREE.CanvasTexture(c));
+}

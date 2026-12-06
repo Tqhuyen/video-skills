@@ -2,8 +2,10 @@ import { Stage } from './stage.js';
 import engine from './devices/engine.js';
 import gears from './devices/gears.js';
 import rack from './devices/rack.js';
+import overhead from './devices/overhead.js';
+import aircon from './devices/aircon.js';
 
-const devices = [engine, gears, rack];
+const devices = [engine, gears, rack, overhead, aircon];
 const $ = id => document.getElementById(id);
 
 const q = new URLSearchParams(location.search);
@@ -42,6 +44,14 @@ stage.onPick = p => {
   $('inspector').hidden = !p;
   if (p) { $('insp-name').textContent = p.name; $('insp-desc').textContent = p.desc; }
 };
+// A staged lesson may steer the camera (update() returns `cam`). Dragging the view hands control back to the user.
+const camOverride = q.get('cam')?.split(',').map(Number);
+stage.controls.addEventListener('start', () => {
+  if (!st.toggles.tour) return;
+  st.toggles.tour = false;
+  const box = $('t-tour');
+  if (box) box.checked = false;
+});
 
 function open(d) {
   dev = d;
@@ -80,8 +90,7 @@ function open(d) {
 
   live = d.build(stage, st);
   stage.load(live.group);
-  const cam = q.get('cam')?.split(',').map(Number);
-  if (cam?.length === 6) stage.frame(cam.slice(0, 3), cam.slice(3));
+  if (camOverride?.length === 6) stage.frame(camOverride.slice(0, 3), camOverride.slice(3));
   else stage.frame(d.camera.pos, d.camera.target);
   $('inspector').hidden = true;
   if (!q.has('record')) location.hash = d.id;
@@ -104,6 +113,7 @@ stage.render(dt => {
   if (st.playing) st.t += dt * st.speed;
   const c = live.update(st.t, st);
   caption(c);
+  if (c.cam && st.toggles.tour && !camOverride) stage.frame(c.cam.slice(0, 3), c.cam.slice(3));
   if (st.playing) $('scrub').value = Math.round(((st.t % dev.period) / dev.period) * 1000);
 });
 

@@ -1,0 +1,18 @@
+{
+  "title": "HOW AN AIR CONDITIONER WORKS",
+  "lesson": "air-conditioner",
+  "labels": 0,
+  "voice": "Microsoft Zira Desktop",
+  "gap": 0.3,
+  "lines": [
+    { "text": "Hang a box on your bedroom wall and run one *cold pipe* through it. That is the simplest air conditioner.", "sim": [0, 2.5] },
+    { "text": "But only the air that touches the pipe gets cooled. The room stays *hot*.", "sim": [2.5, 6] },
+    { "text": "So the pipe is bent back and forth, and hundreds of thin *fins* are pressed onto it. Now the air has far more cold metal to touch.", "sim": [6, 12] },
+    { "text": "The air still drifts through too slowly. So a long *fan* pulls room air through the fins and throws it back out, cooled.", "sim": [12, 18] },
+    { "text": "But the heat has to go *somewhere*. Inside the pipe, a liquid called refrigerant boils and soaks up the heat.", "sim": [18, 20] },
+    { "text": "Outside, a *compressor* squeezes that gas until it is hot, and a second coil dumps the heat into the outdoor air.", "sim": [20, 22.5] },
+    { "text": "A narrow valve then drops the pressure. The refrigerant turns *cold* again, and the loop repeats.", "sim": [22.5, 24] },
+    { "text": "One more thing. Cold fins pull *water* out of humid air, the same way a cold glass gets wet.", "sim": [24, 26.5] },
+    { "text": "So a tray catches the drops, and a hose drains them outside. That is the *drip* under every air conditioner.", "sim": [26.5, 29.9] }
+  ]
+}

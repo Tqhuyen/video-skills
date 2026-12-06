@@ -23,7 +23,9 @@ Goal: from a link, produce (1) transcript with times, (2) shot list with cut tim
 ## Pitfalls found in practice
 
 - `rea-video decompose --ocr-lang vi` is rejected; only `zh en ja ko` are valid. Use `en`; Latin text with diacritics is read approximately.
-- `pip install sherpa-onnx` can pull an onnxruntime build that breaks rea-video's own speech recognition (`API version [28] is not available`). Do not fix it by reinstalling in the system Python; use `faster-whisper` through `uv` for transcripts and pass `--no-asr` to decompose.
-- Run one decompose at a time. Two at once on one machine took more than 10 minutes each.
+- `pip install sherpa-onnx` can clash with an older `onnxruntime.dll` already on the machine (`API version [28] is not available`). `rea-video decompose` then fails at its speaker step even with `--no-asr`. The fix that worked: `pip uninstall sherpa-onnx sherpa-onnx-core`, and use `faster-whisper` through `uv` for transcripts.
+- Run one decompose at a time. Alone, a 104 s video took 14.5 minutes and a 145 s video took 15 minutes.
+- After decompose, run `rea-video review`, look at the storyboard and frames yourself, fill `review_answers.json` and run `rea-video apply-review`. On two real runs the tool reported scene objects as stickers and one-word captions as hundreds of text labels.
+- Worked examples of the final write-up: `examples/overhead-line-reel.md`, `examples/air-conditioner-reel.md`.
 - The tool's AI-vs-live verdict is a statistical guess. Look at the frames: warped hands, flickering textures and impossible physics mean AI; a stable identity across locations and natural wobble mean live action.
 - Never commit downloaded third-party videos or frames to a public repo.
